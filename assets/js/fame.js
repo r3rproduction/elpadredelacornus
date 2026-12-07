@@ -1,44 +1,43 @@
-/* Fame Software — petit JS statique (groupe A)
-   Bascule FR/EN, menu mobile, annee courante.
-   Aucun appel reseau, aucune donnee simulee, aucune IA en direct. */
+/* fame.js — Portail El-Padré de la Cornus (R3R Production)
+   Bascule de langue FR / EN via les attributs data-fr / data-en. */
+
 (function () {
-  "use strict";
+  'use strict';
 
-  // Annee courante dans le pied de page
-  var yearEls = document.querySelectorAll("[data-year]");
-  var year = new Date().getFullYear();
-  yearEls.forEach(function (el) { el.textContent = String(year); });
-
-  // Menu mobile
-  var toggle = document.querySelector("[data-nav-toggle]");
-  var nav = document.querySelector("[data-main-nav]");
-  if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-    });
+  function setLangText(el, value) {
+    if (value == null) { return; }
+    if (el.children.length === 0) {
+      el.textContent = value;
+    }
   }
 
-  // Bascule FR / EN : change html lang + les textes avec data-fr / data-en
-  var buttons = document.querySelectorAll("[data-lang-toggle]");
-  function applyLang(lang) {
-    document.documentElement.lang = lang;
-    document.querySelectorAll("[data-fr]").forEach(function (el) {
-      var text = el.getAttribute(lang === "en" ? "data-en" : "data-fr");
-      if (text) el.textContent = text;
+  function setLang(lang) {
+    var l = (lang === 'en') ? 'en' : 'fr';
+    document.querySelectorAll('[data-fr]').forEach(function (el) {
+      var value = (l === 'fr') ? el.getAttribute('data-fr') : el.getAttribute('data-en');
+      setLangText(el, value);
     });
-    buttons.forEach(function (btn) {
-      btn.textContent = lang === "en" ? "FR" : "EN";
-      btn.setAttribute("aria-label", lang === "en" ? "Passer au francais" : "Switch to English");
-    });
-    try { localStorage.setItem("fame-lang", lang); } catch (e) { /* stockage indisponible : on ignore */ }
+    document.documentElement.lang = (l === 'fr') ? 'fr-CA' : 'en';
+    var btnFr = document.getElementById('btn-fr');
+    var btnEn = document.getElementById('btn-en');
+    if (btnFr) { btnFr.classList.toggle('active', l === 'fr'); }
+    if (btnEn) { btnEn.classList.toggle('active', l === 'en'); }
+    try { localStorage.setItem('elpadre-lang', l); } catch (e) { /* stockage indisponible */ }
   }
-  buttons.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      applyLang(document.documentElement.lang === "en" ? "fr" : "en");
-    });
-  });
-  var saved = null;
-  try { saved = localStorage.getItem("fame-lang"); } catch (e) { saved = null; }
-  if (saved === "en" || saved === "fr") applyLang(saved);
+
+  function init() {
+    var saved = null;
+    try { saved = localStorage.getItem('elpadre-lang'); } catch (e) { saved = null; }
+    if (saved === 'en' || saved === 'fr') { setLang(saved); }
+    var btnFr = document.getElementById('btn-fr');
+    var btnEn = document.getElementById('btn-en');
+    if (btnFr) { btnFr.addEventListener('click', function () { setLang('fr'); }); }
+    if (btnEn) { btnEn.addEventListener('click', function () { setLang('en'); }); }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 })();
