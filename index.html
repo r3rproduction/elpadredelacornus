@@ -4,13 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>El-Padré de la Cornus — Tout sur El-Padré de la Cornus | R3R Production</title>
-<meta name="description" content="El-Padré de la Cornus : hip-hop/rap. Album Zone du Gourou. Portail officiel — R3R Production / The Fame Corporation.">
+<meta name="description" content="El-Padré de la Cornus : hip-hop/rap. Album Zone du Gourou, 20 titres. Portail officiel — R3R Production / The Fame Corporation.">
+<meta property="og:title" content="El-Padré de la Cornus — R3R Production">
+<meta property="og:description" content="Hip-hop / rap — sans contenu explicite. Album Zone du Gourou, 20 titres, sorti le 4 décembre 2026.">
+<meta property="og:image" content="assets/el-padre-photo.jpg">
 <link rel="stylesheet" href="assets/css/fame.css">
 <script src="assets/js/fame.js" defer></script>
 </head>
 <body class="elpadre">
 <header class="site-header">
-  <nav class="main-nav">
+  <nav class="main-nav" aria-label="Navigation principale">
     <a href="https://thefamecorporation.github.io/r3rproduction/" class="brand">R3R Production</a>
     <ul>
       <li><a href="https://thefamecorporation.github.io/famesoftware/" data-fr="Fame Software" data-en="Fame Software">Fame Software</a></li>
@@ -18,58 +21,110 @@
       <li><a href="https://thefamecorporation.github.io/r3rproduction/" data-fr="R3R Production" data-en="R3R Production">R3R Production</a></li>
       <li><a href="https://thefamecorporation.github.io/stevefame/" data-fr="Steve Fame" data-en="Steve Fame">Steve Fame</a></li>
     </ul>
-    <button class="lang-toggle" type="button" data-lang="fr">EN</button>
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button id="btn-fr" class="active" type="button">FR</button>
+      <button id="btn-en" type="button">EN</button>
+    </div>
   </nav>
   <div class="hero">
-    <h1 data-fr="Tout sur El-Padré de la Cornus" data-en="All About El-Padré de la Cornus">Tout sur El-Padré de la Cornus</h1>
-    <p class="tagline" data-fr="Hip-hop / rap — sans contenu explicite." data-en="Hip-hop / rap — no explicit content.">Hip-hop / rap — sans contenu explicite.</p>
+    <img class="hero-photo" src="assets/el-padre-photo.jpg" alt="El-Padré de la Cornus" width="300" height="300">
+    <div class="hero-text">
+      <h1 data-fr="Tout sur El-Padré de la Cornus" data-en="All About El-Padré de la Cornus">Tout sur El-Padré de la Cornus</h1>
+      <p class="tagline" data-fr="Hip-hop / rap — sans contenu explicite." data-en="Hip-hop / rap — no explicit content.">Hip-hop / rap — sans contenu explicite.</p>
+      <ul class="hero-facts">
+        <li data-fr="Album : Zone du Gourou" data-en="Album: Zone du Gourou">Album : Zone du Gourou</li>
+        <li data-fr="20 titres" data-en="20 tracks">20 titres</li>
+        <li data-fr="Durée : environ 57 minutes" data-en="Length: about 57 minutes">Durée : environ 57 minutes</li>
+        <li data-fr="Sorti le 4 décembre 2026" data-en="Released December 4, 2026">Sorti le 4 décembre 2026</li>
+      </ul>
+    </div>
   </div>
 </header>
 
+<nav class="section-nav" aria-label="Sections">
+  <ul>
+    <li><a href="#biographie" data-fr="Biographie" data-en="Biography">Biographie</a></li>
+    <li><a href="#sorties" data-fr="Sorties" data-en="Releases">Sorties</a></li>
+    <li><a href="#discographie" data-fr="Discographie" data-en="Discography">Discographie</a></li>
+    <li><a href="#videos" data-fr="Vidéos" data-en="Videos">Vidéos</a></li>
+    <li><a href="#telechargement" data-fr="Téléchargement" data-en="Download">Téléchargement</a></li>
+    <li><a href="#liens" data-fr="Liens" data-en="Links">Liens</a></li>
+    <li><a href="#portails" data-fr="Portails" data-en="Portals">Portails</a></li>
+  </ul>
+</nav>
+
 <main>
-  <section id="biographie">
+  <section id="biographie" class="page-section">
     <h2 data-fr="Biographie" data-en="Biography">Biographie</h2>
     <p data-fr="El-Padré de la Cornus, de son vrai nom Keven F Gelinas, est un artiste hip-hop/rap de R3R Production / The Fame Corporation." data-en="El-Padré de la Cornus, real name Keven F Gelinas, is a hip-hop/rap artist with R3R Production / The Fame Corporation.">El-Padré de la Cornus, de son vrai nom Keven F Gelinas, est un artiste hip-hop/rap de R3R Production / The Fame Corporation.</p>
     <p data-fr="Hip-Hop/Rap sans contenu explicite." data-en="Hip-Hop/Rap without explicit content.">Hip-Hop/Rap sans contenu explicite.</p>
     <p data-fr="La promotion commence après la sortie de l'album." data-en="Promotion begins after the album release.">La promotion commence après la sortie de l'album.</p>
   </section>
 
-  <section id="sorties">
+  <section id="sorties" class="page-section">
     <h2 data-fr="Sorties" data-en="Releases">Sorties</h2>
-    <p data-fr="Album Zone du Gourou, 20 titres, sorti le 4 décembre 2026, produit par Steve Pronovost." data-en="Album Zone du Gourou, 20 tracks, released December 4, 2026, produced by Steve Pronovost.">Album Zone du Gourou, 20 titres, sorti le 4 décembre 2026, produit par Steve Pronovost.</p>
+    <article class="card album-card">
+      <img class="album-cover" src="assets/el-padre-photo.jpg" alt="Pochette de l'album Zone du Gourou — El-Padré de la Cornus" width="300" height="300">
+      <div class="album-info">
+        <h3>Zone du Gourou</h3>
+        <dl>
+          <dt data-fr="Format" data-en="Format">Format</dt>
+          <dd data-fr="Album — 20 titres" data-en="Album — 20 tracks">Album — 20 titres</dd>
+          <dt data-fr="Sortie" data-en="Release">Sortie</dt>
+          <dd data-fr="4 décembre 2026" data-en="December 4, 2026">4 décembre 2026</dd>
+          <dt data-fr="Durée totale" data-en="Total length">Durée totale</dt>
+          <dd data-fr="57:07 — environ 57 minutes" data-en="57:07 — about 57 minutes">57:07 — environ 57 minutes</dd>
+          <dt data-fr="Production" data-en="Production">Production</dt>
+          <dd data-fr="Produit par Steve Pronovost" data-en="Produced by Steve Pronovost">Produit par Steve Pronovost</dd>
+          <dt data-fr="MP3" data-en="MP3">MP3</dt>
+          <dd data-fr="20/20 MP3 vérifiés" data-en="20/20 MP3 verified">20/20 MP3 vérifiés</dd>
+        </dl>
+        <p data-fr="Album Zone du Gourou, 20 titres, sorti le 4 décembre 2026, produit par Steve Pronovost." data-en="Album Zone du Gourou, 20 tracks, released December 4, 2026, produced by Steve Pronovost.">Album Zone du Gourou, 20 titres, sorti le 4 décembre 2026, produit par Steve Pronovost.</p>
+      </div>
+    </article>
   </section>
 
-  <section id="discographie">
+  <section id="discographie" class="page-section">
     <h2 data-fr="Discographie" data-en="Discography">Discographie</h2>
     <ul>
-      <li>Zone du Gourou — album, 20 titres — 4 décembre 2026 — produit par Steve Pronovost</li>
+      <li data-fr="Zone du Gourou — album, 20 titres — 4 décembre 2026 — produit par Steve Pronovost" data-en="Zone du Gourou — album, 20 tracks — December 4, 2026 — produced by Steve Pronovost">Zone du Gourou — album, 20 titres — 4 décembre 2026 — produit par Steve Pronovost</li>
     </ul>
+    <h3 data-fr="Titres repérés" data-en="Spotted tracks">Titres repérés</h3>
+    <p class="muted" data-fr="Titres de l'album repérés sur YouTube (vidéos « Release - Topic », 3 décembre 2026). Liste partielle : 4 titres sur 20 confirmés pour l'instant." data-en="Album tracks spotted on YouTube (“Release - Topic” videos, December 3, 2026). Partial list: 4 of 20 tracks confirmed so far.">Titres de l'album repérés sur YouTube (vidéos « Release - Topic », 3 décembre 2026). Liste partielle : 4 titres sur 20 confirmés pour l'instant.</p>
+    <ol class="tracks">
+      <li>Onde indomptable</li>
+      <li>Le gouroux du bonheur</li>
+      <li>Abondance indomptable</li>
+      <li>Mystura da imagan</li>
+    </ol>
   </section>
 
-  <section id="videos">
+  <section id="videos" class="page-section">
     <h2 data-fr="Vidéos" data-en="Videos">Vidéos</h2>
+    <p data-fr="Bientôt disponible." data-en="Coming soon.">Bientôt disponible.</p>
   </section>
 
-  <section id="telechargement">
+  <section id="telechargement" class="page-section">
     <h2 data-fr="Téléchargement MP3" data-en="MP3 Download">Téléchargement MP3</h2>
     <ul class="pricing">
-      <li data-fr="Chanson seule : 0,50 $ CA" data-en="Single song: CA$0.50">Chanson seule : 0,50 $ CA</li>
-      <li data-fr="Album 1 titre : 0,50 $" data-en="Album, 1 track: CA$0.50">Album 1 titre : 0,50 $</li>
-      <li data-fr="Album 2 à 5 titres : 1,79 $" data-en="Album, 2–5 tracks: CA$1.79">Album 2 à 5 titres : 1,79 $</li>
-      <li data-fr="Album 6 titres et plus : 4,20 $" data-en="Album, 6+ tracks: CA$4.20">Album 6 titres et plus : 4,20 $</li>
-      <li data-fr="Forfait 5 chansons : 1,79 $" data-en="5-song bundle: CA$1.79">Forfait 5 chansons : 1,79 $</li>
-      <li data-fr="Forfait 25 chansons : 7,90 $" data-en="25-song bundle: CA$7.90">Forfait 25 chansons : 7,90 $</li>
+      <li><span data-fr="Chanson seule : " data-en="Single song: ">Chanson seule : </span><strong>0,50 $ CA</strong></li>
+      <li><span data-fr="Album 1 titre : " data-en="Album, 1 track: ">Album 1 titre : </span><strong>0,50 $</strong></li>
+      <li><span data-fr="Album 2 à 5 titres : " data-en="Album, 2–5 tracks: ">Album 2 à 5 titres : </span><strong>1,79 $</strong></li>
+      <li><span data-fr="Album 6 titres et plus : " data-en="Album, 6+ tracks: ">Album 6 titres et plus : </span><strong>4,20 $</strong></li>
+      <li><span data-fr="Forfait 5 chansons : " data-en="5-song bundle: ">Forfait 5 chansons : </span><strong>1,79 $</strong></li>
+      <li><span data-fr="Forfait 25 chansons : " data-en="25-song bundle: ">Forfait 25 chansons : </span><strong>7,90 $</strong></li>
     </ul>
     <p class="payment-note" data-fr="Paiement PayPal non branché — Paiement bientôt disponible. Aucun fichier distribué gratuitement sauf code promo valide." data-en="PayPal payment not connected yet — Payment coming soon. No file distributed for free except with a valid promo code.">Paiement PayPal non branché — Paiement bientôt disponible. Aucun fichier distribué gratuitement sauf code promo valide.</p>
   </section>
 
-  <section id="liens">
+  <section id="liens" class="page-section">
     <h2 data-fr="Liens officiels" data-en="Official Links">Liens officiels</h2>
+    <p data-fr="Bientôt disponible." data-en="Coming soon.">Bientôt disponible.</p>
   </section>
 
-  <section id="portails">
+  <section id="portails" class="page-section">
     <h2 data-fr="Nos portails" data-en="Our Portals">Nos portails</h2>
-    <ul>
+    <ul class="portal-list">
       <li><a href="https://thefamecorporation.github.io/famesoftware/">Fame Software</a></li>
       <li><a href="https://thefamecorporation.github.io/thefamecorporation/">The Fame Corporation</a></li>
       <li><a href="https://thefamecorporation.github.io/r3rproduction/">R3R Production</a></li>
@@ -91,6 +146,7 @@
 <footer>
   <p>© 2026 R3R Production / The Fame Corporation</p>
   <p data-fr="Contenu vérifié déc. 2026" data-en="Content verified Dec. 2026">Contenu vérifié déc. 2026</p>
+  <p><a href="https://thefamecorporation.github.io/r3rproduction/" data-fr="Retour à R3R Production" data-en="Back to R3R Production">Retour à R3R Production</a></p>
 </footer>
 </body>
 </html>
