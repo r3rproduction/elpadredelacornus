@@ -4,15 +4,218 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>El-Padré de la Cornus — Tout sur El-Padré de la Cornus | R3R Production</title>
-<meta name="description" content="El-Padré de la Cornus : hip-hop/rap. Album Zone du Gourou, 20 titres. Portail officiel — R3R Production / The Fame Corporation.">
+<meta name="description" content="El-Padré de la Cornus : hip-hop/rap. Album Zone du Gourou, 20 titres remastered. Portail officiel — R3R Production / The Fame Corporation.">
 <meta property="og:title" content="El-Padré de la Cornus — R3R Production">
 <meta property="og:description" content="Hip-hop / rap — sans contenu explicite. Album Zone du Gourou, 20 titres, sorti le 4 décembre 2026.">
 <meta property="og:image" content="assets/el-padre-photo.jpg">
 <link rel="stylesheet" href="assets/css/fame.css">
 <script src="assets/js/fame.js" defer></script>
+<script src="assets/player-engine.js" defer></script>
+<script src="assets/fame-45tours-cover.js" defer></script>
 <style>
 /* Lettrage signature OMEGA AI — approuvé par Steve 2026-12-06 : serif blanc sur fond noir (navigation déjà sombre : pastille noire non nécessaire) */
 a.omega-ai-link,a.omega-ai-link:hover,a.omega-ai-link:focus{font-family:Georgia,'Times New Roman',Times,serif !important;color:#fff !important;}
+#lecteur .card{background:#111111;border:1px solid #2b2b2b;border-radius:12px;}
+/* ---- Lecteur 45 tours (extrait du portail Chikas, modèle commun) ---- */
+
+/* ---- Lecteur 45 tours : tout est scopé sous #lecteur ------------------ */
+#lecteur .lecteur-carte{padding:28px}
+
+#lecteur .lecteur-compte-ligne{text-align:center;margin:0 0 8px}
+
+#lecteur-compte{color:#ffa040;font-weight:bold}
+
+#lecteur .lecteur-intro{text-align:center;color:#ccc;margin:0 0 28px}
+
+
+/* ---- Haut du lecteur : platine + panneau ------------------------------ */
+#lecteur .lecteur-haut{display:flex;flex-direction:column;align-items:center;gap:28px}
+
+#lecteur .lecteur-panneau{width:100%;max-width:460px}
+
+
+/* ---- Platine + vinyle -------------------------------------------------- */
+#lecteur .lecteur-platine{position:relative;flex:0 0 auto;line-height:0}
+
+#lecteur .vinyle{
+  --vinyle-taille:320px;
+  width:var(--vinyle-taille);height:var(--vinyle-taille);
+  margin:0 auto;border-radius:50%;position:relative;
+  background:
+    repeating-radial-gradient(circle at 50% 50%, #050505 0 2px, #1c1c1c 2px 3px, #050505 3px 5px);
+  border:1px solid #333;
+  box-shadow:0 0 44px rgba(194,24,91,.28), 0 10px 30px rgba(0,0,0,.8), inset 0 0 0 6px #000;
+}
+
+/* Reflet léger sur le vinyle (ne tourne pas avec le disque : il est fixe) */
+#lecteur .lecteur-platine::after{
+  content:"";position:absolute;inset:0;margin:0 auto;
+  width:var(--vinyle-taille);height:var(--vinyle-taille);border-radius:50%;
+  background:conic-gradient(from 210deg, transparent 0deg, rgba(255,255,255,.10) 40deg, transparent 90deg, transparent 180deg, rgba(255,255,255,.05) 230deg, transparent 280deg);
+  pointer-events:none;
+}
+
+/* Rotation : UNIQUEMENT quand .playing est présent (ajouté par le JS). */
+@keyframes lecteur-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+#lecteur .vinyle.playing{animation:lecteur-spin 3s linear infinite}
+
+/* Étiquette centrale rose foncé */
+#lecteur .vinyle-etiquette{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:34%;height:34%;border-radius:50%;
+  background:radial-gradient(circle at 50% 35%, #C2185B, #ff7a00 70%, #ff7a00);
+  border:2px solid rgba(255,255,255,.25);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;color:#fff;line-height:1.25;padding:4px;
+}
+
+#lecteur .vinyle-etiquette .vinyle-nom{font-weight:bold;letter-spacing:.12em;font-size:clamp(.7rem,2.6vw,1rem);text-transform:uppercase}
+
+#lecteur .vinyle-etiquette .vinyle-format{font-size:clamp(.6rem,2vw,.8rem);letter-spacing:.3em;text-transform:uppercase}
+
+#lecteur .vinyle-etiquette .vinyle-label{font-size:clamp(.5rem,1.8vw,.68rem);letter-spacing:.18em;text-transform:uppercase;opacity:.9}
+
+/* Trou central + axe (spindle) : par-dessus l'étiquette */
+#lecteur .vinyle-axe{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:14px;height:14px;border-radius:50%;
+  background:#fff;border:2px solid #111;
+  box-shadow:0 0 0 2px rgba(255,255,255,.35);
+}
+
+/* Bras de lecture décoratif (CSS seul, ne touche pas au contrat JS) */
+#lecteur .vinyle-bras{position:absolute;top:-14px;right:-6px;width:120px;height:120px;pointer-events:none}
+
+#lecteur .vinyle-bras-pivot{
+  position:absolute;top:0;right:0;width:34px;height:34px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #444, #111 70%);
+  border:2px solid #C2185B;
+}
+
+#lecteur .vinyle-bras::before{
+  content:"";position:absolute;top:14px;right:14px;width:8px;height:96px;
+  background:linear-gradient(#ddd,#888);border-radius:4px;
+  transform:rotate(-32deg);transform-origin:top center;
+}
+
+#lecteur .vinyle.playing ~ .vinyle-bras::before{transform:rotate(-18deg)}
+
+
+/* ---- Titre en cours ----------------------------------------------------- */
+#lecteur .lecteur-en-cours{display:flex;gap:14px;align-items:center;margin-bottom:20px}
+
+#lecteur-pochette{
+  width:76px;height:76px;flex:0 0 76px;object-fit:cover;
+  border-radius:10px;border:1px solid #333;display:block;background:#111;
+}
+
+#lecteur-titre{font-weight:bold;font-size:1.15rem;line-height:1.3}
+
+#lecteur-album{color:#ccc;font-size:.95rem;margin-top:2px}
+
+
+/* ---- Contrôles ---------------------------------------------------------- */
+#lecteur .lecteur-controles{display:flex;gap:16px;align-items:center;justify-content:center;margin-bottom:8px}
+
+#lecteur .lecteur-controles button{
+  background:#111;border:1px solid #ff7a00;border-radius:50%;color:#fff;
+  cursor:pointer;font-family:inherit;font-weight:bold;
+  width:56px;height:56px;font-size:1.25rem;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+}
+
+#lecteur .lecteur-controles button:hover{background:#ff7a00}
+
+#lecteur .lecteur-controles button:focus-visible{outline:2px solid #C2185B;outline-offset:3px}
+
+#lecteur-play{
+  width:76px !important;height:76px !important;font-size:1.8rem !important;
+  background:#ff7a00 !important;border-color:#C2185B !important;
+  box-shadow:0 0 26px rgba(194,24,91,.5);
+}
+
+#lecteur-play:hover{background:#D81B60 !important}
+
+#lecteur-etat{text-align:center;color:#ccc;font-size:.9rem;margin:0 0 16px}
+
+#lecteur-mode{text-align:center;color:#ccc;font-size:.9rem;margin:-8px 0 16px}
+
+
+/* ---- Progression + temps ------------------------------------------------ */
+#lecteur-progress{
+  height:12px;background:#222;border:1px solid #333;border-radius:999px;
+  cursor:pointer;overflow:hidden;margin-bottom:8px;
+}
+
+#lecteur-progress-barre{height:100%;width:0%;background:#D81B60;border-radius:999px}
+
+#lecteur .lecteur-temps-ligne{text-align:right;color:#ccc;font-size:.9rem;margin-bottom:16px}
+
+#lecteur-temps{font-variant-numeric:tabular-nums}
+
+
+/* ---- Volume -------------------------------------------------------------- */
+#lecteur .lecteur-volume-ligne{display:flex;gap:12px;align-items:center;justify-content:center}
+
+#lecteur .lecteur-volume-ligne label{font-weight:bold;white-space:nowrap}
+
+#lecteur-volume{width:180px;max-width:60%;accent-color:#ff7a00;cursor:pointer}
+
+#lecteur-audio{display:none}
+
+
+/* ---- Liste des titres ---------------------------------------------------- */
+#lecteur .lecteur-liste-titre{
+  color:#ffa040;font-size:1.4rem;border-bottom:2px solid #ff7a00;
+  padding-bottom:12px;margin:36px 0 20px;
+}
+
+#lecteur .lecteur-liste-vide{color:#ccc;text-align:center}
+
+#lecteur .lecteur-groupe{display:flex;gap:12px;align-items:center;margin:22px 0 10px}
+
+#lecteur .lecteur-groupe-pochette{
+  width:56px;height:56px;flex:0 0 56px;object-fit:cover;
+  border-radius:6px;border:1px solid #333;display:block;background:#111;
+}
+
+#lecteur .lecteur-groupe-titre{margin:0;font-size:1.15rem}
+
+#lecteur .lecteur-piste{
+  display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+  background:#111;border:1px solid #333;border-left:3px solid #ff7a00;
+  border-radius:10px;padding:10px 12px;margin:0 0 10px;
+}
+
+#lecteur .lecteur-piste .lecteur-piste-titre{font-weight:bold;flex:1;min-width:0}
+
+#lecteur .lecteur-piste .lecteur-piste-meta{color:#ccc;font-size:.88rem}
+
+#lecteur .lecteur-piste.jouable{cursor:pointer}
+
+#lecteur .lecteur-piste.jouable:hover{background:#1A000D;border-color:#C2185B}
+
+#lecteur .lecteur-piste.jouable.en-cours{background:#1A000D;border-color:#C2185B}
+
+#lecteur .lecteur-piste.jouable.en-cours .lecteur-piste-titre{color:#ffa040}
+
+#lecteur .lecteur-piste.jouable .lecteur-piste-icone{color:#ffa040;font-weight:bold}
+
+#lecteur .lecteur-piste.non-jouable{opacity:.85}
+
+#lecteur .lecteur-piste .track-links{font-size:.85em;white-space:nowrap}
+
+#lecteur .lecteur-piste .track-soon{color:#888;font-size:.85em}
+
+#lecteur .lecteur-piste{min-height:48px;padding:12px 20px}
+
+#lecteur-progress{padding:18px 0}
+
+#lecteur-volume{height:48px}
+
+/* Boutons lecteur video / instrumentaux : memes minimums. */
+.song-player .load-player,.official-videos .sound-btn{min-height:48px;padding:12px 20px;font-size:1rem}
 </style>
 </head>
 <body class="elpadre">
@@ -102,6 +305,76 @@ a.omega-ai-link,a.omega-ai-link:hover,a.omega-ai-link:focus{font-family:Georgia,
     </ol>
   </section>
 
+<section id="lecteur" class="page-section">
+<h2 class="sec" data-fr="Lecteur — 45 tours • Versions remastered" data-en="Player — 45 RPM • Remastered versions">Lecteur — 45 tours • Versions remastered</h2>
+<div class="card lecteur-carte">
+<p class="lecteur-compte-ligne"><span id="lecteur-compte">20 titres remastered en écoute gratuite</span></p>
+<p class="lecteur-intro" data-fr="Tout l'album Zone du Gourou d'El-Padré de la Cornus dans un seul lecteur : écoute gratuite, titre par titre, en lecture aléatoire automatique — chaque titre une seule fois par cycle. Versions remastered seulement — aucune version originale. Titres affichés d'après les fichiers MP3 du serveur — titres exacts à confirmer par Steve. Le téléchargement MP3 reste payant (0,50 $ CA)." data-en="All of El-Padré de la Cornus' Zone du Gourou album in a single player: free listening, track by track, in automatic shuffle play — each track once per cycle. Remastered versions only — no original versions. Track names as listed in the server MP3 files — exact titles to be confirmed by Steve. MP3 download stays paid ($0.50 CAD).">Tout l'album Zone du Gourou d'El-Padré de la Cornus dans un seul lecteur : écoute gratuite, titre par titre, en lecture aléatoire automatique — chaque titre une seule fois par cycle. Versions remastered seulement — aucune version originale. Titres affichés d'après les fichiers MP3 du serveur — titres exacts à confirmer par Steve. Le téléchargement MP3 reste payant (0,50 $ CA).</p>
+<p class="lecteur-intro" data-fr="Titres affichés d'après les fichiers MP3 du serveur — titres exacts à confirmer par Steve." data-en="Track names as listed in the server MP3 files — exact titles to be confirmed by Steve.">Titres affichés d'après les fichiers MP3 du serveur — titres exacts à confirmer par Steve.</p>
+<div class="lecteur-haut">
+  <div class="lecteur-platine">
+    <div id="lecteur-vinyle" class="vinyle" role="img" aria-label="Disque vinyle 45 tours — El-Padré de la Cornus">
+      <div class="vinyle-etiquette">
+        <span class="vinyle-nom">El-Padré de la Cornus</span>
+        <span class="vinyle-format">45 Tours</span>
+        <span class="vinyle-label">R3R Production</span>
+      </div>
+      <div class="vinyle-axe" aria-hidden="true"></div>
+    </div>
+    <div class="vinyle-bras" aria-hidden="true"><span class="vinyle-bras-pivot"></span></div>
+  </div>
+  <div class="lecteur-panneau">
+    <div class="lecteur-en-cours">
+      <img loading="lazy" id="lecteur-pochette" src="assets/zone-du-gourou-cover.jpg" alt="Pochette du titre en cours" width="76" height="76">
+      <div>
+        <div id="lecteur-titre">Choisis un titre ci-dessous</div>
+        <div id="lecteur-album">—</div>
+      </div>
+    </div>
+    <audio id="lecteur-audio" preload="metadata"></audio>
+    <div class="lecteur-controles">
+      <button id="lecteur-prev" type="button" aria-label="Titre précédent / Previous track"><span aria-hidden="true">◀◀</span></button>
+      <button id="lecteur-play" type="button" aria-label="Lecture / Pause — Play / Pause"><span class="lecteur-icone-lecture" aria-hidden="true">▶</span></button>
+      <button id="lecteur-next" type="button" aria-label="Titre suivant / Next track"><span aria-hidden="true">▶▶</span></button>
+    </div>
+    <p id="lecteur-etat" data-fr="En pause" data-en="Paused">En pause</p>
+    <p id="lecteur-mode" data-fr="Lecture aléatoire automatique" data-en="Automatic shuffle play">Lecture aléatoire automatique</p>
+    <div id="lecteur-progress" role="progressbar" aria-label="Progression / Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+      <div id="lecteur-progress-barre"></div>
+    </div>
+    <div class="lecteur-temps-ligne"><span id="lecteur-temps">0:00 / 0:00</span></div>
+    <div class="lecteur-volume-ligne">
+      <label for="lecteur-volume"><span data-fr="Volume" data-en="Volume">Volume</span></label>
+      <input id="lecteur-volume" type="range" min="0" max="1" step="0.01" value="0.8">
+    </div>
+  </div>
+</div>
+<h3 class="lecteur-liste-titre" data-fr="Tous les titres" data-en="All tracks">Tous les titres</h3>
+<div id="lecteur-liste">
+<div class="lecteur-groupe"><img class="lecteur-groupe-pochette" src="assets/zone-du-gourou-cover.jpg" alt="Zone du Gourou" width="56" height="56" loading="lazy"><h4 class="lecteur-groupe-titre">Zone du Gourou</h4></div>
+<div class="lecteur-piste jouable" data-index="0" data-mid="el-padre-abondance-indomptable"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">Abondance indomptable</span><span class="lecteur-piste-meta">Zone du Gourou • Remastered</span></div>
+<div class="lecteur-piste jouable" data-index="1" data-mid="el-padre-bassin-du-barchau"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">Bassin du barchau</span><span class="lecteur-piste-meta">Zone du Gourou • Remastered</span></div>
+<div class="lecteur-piste jouable" data-index="2" data-mid="el-padre-buzz-du-viba-waiund"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">Buzz du viba waiund</span><span class="lecteur-piste-meta">Zone du Gourou • Remastered</span></div>
+<div class="lecteur-piste jouable" data-index="3" data-mid="el-padre-chant-du-souterrain"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">Chant du souterrain</span><span class="lecteur-piste-meta">Zone du Gourou • Remastered</span></div>
+<div class="lecteur-piste jouable" data-index="4" data-mid="el-padre-danse-du-abondance"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">Danse du abondance</span><span class="lecteur-piste-meta">Zone du Gourou • Remastered</span></div>
+<div class="lecteur-piste jouable" data-index="5" data-mid="el-padre-danse-du-deluge-martien"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">Danse du deluge martien</span><span class="lecteur-piste-meta">Zone du Gourou • Remastered</span></div>
+<div class="lecteur-piste jouable" data-index="6" data-mid="el-padre-diabluau-diablaua-diabluas-diablubliatta"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">Diabluau diablaua diabluas diablubliatta</span><span class="lecteur-piste-meta">Zone du Gourou • Remastered</span></div>
+<div class="lecteur-piste jouable" data-index="7" data-mid="el-padre-discipline-du-ciel-hip-hoponde"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">Discipline du ciel hip hoponde</span><span class="lecteur-piste-meta">Zone du Gourou • Remastered</span></div>
+<div class="lecteur-piste jouable" data-index="8" data-mid="el-padre-eveil-du-shamane"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">Éveil du shamane</span><span class="lecteur-piste-meta">Zone du Gourou • Remastered</span></div>
+<div class="lecteur-piste jouable" data-index="9" data-mid="el-padre-gurulaxin-matiuns"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">Gurulaxin matiuns</span><span class="lecteur-piste-meta">Zone du Gourou • Remastered</span></div>
+<div class="lecteur-piste jouable" data-index="10" data-mid="el-padre-kuuuuuuundansapra"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">Kuuuuuuundansapra</span><span class="lecteur-piste-meta">Zone du Gourou • Remastered</span></div>
+<div class="lecteur-piste jouable" data-index="11" data-mid="el-padre-la-bassin-du-barcaua"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">La bassin du barcaua</span><span class="lecteur-piste-meta">Zone du Gourou • Remastered</span></div>
+<div class="lecteur-piste jouable" data-index="12" data-mid="el-padre-le-gouroux-du-bonheur"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">Le gouroux du bonheur</span><span class="lecteur-piste-meta">Zone du Gourou • Remastered</span></div>
+<div class="lecteur-piste jouable" data-index="13" data-mid="el-padre-le-pouls-de-l-abondance"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">Le pouls de l abondance</span><span class="lecteur-piste-meta">Zone du Gourou • Remastered</span></div>
+<div class="lecteur-piste jouable" data-index="14" data-mid="el-padre-le-pouls-du-boisamour"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">Le pouls du boisamour</span><span class="lecteur-piste-meta">Zone du Gourou • Remastered</span></div>
+<div class="lecteur-piste jouable" data-index="15" data-mid="el-padre-le-sacre-de-ma-grande-reine-eau-du-onde"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">Le sacre de ma grande reine eau du onde</span><span class="lecteur-piste-meta">Zone du Gourou • Remastered</span></div>
+<div class="lecteur-piste jouable" data-index="16" data-mid="el-padre-le-tombeau-du-grand-roi"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">Le tombeau du grand roi</span><span class="lecteur-piste-meta">Zone du Gourou • Remastered</span></div>
+<div class="lecteur-piste jouable" data-index="17" data-mid="el-padre-mystura-da-imagan"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">Mystura da imagan</span><span class="lecteur-piste-meta">Zone du Gourou • Remastered</span></div>
+<div class="lecteur-piste jouable" data-index="18" data-mid="el-padre-onde-indomptable"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">Onde indomptable</span><span class="lecteur-piste-meta">Zone du Gourou • Remastered</span></div>
+<div class="lecteur-piste jouable" data-index="19" data-mid="el-padre-ouroboritual"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">Ouroboritual</span><span class="lecteur-piste-meta">Zone du Gourou • Remastered</span></div>
+</div>
+</div>
+</section>
   <section id="videos" class="page-section" hidden>
     <h2 data-fr="Vidéos" data-en="Videos">Vidéos</h2>
     <p data-fr="Bientôt disponible." data-en="Coming soon.">Bientôt disponible.</p>
