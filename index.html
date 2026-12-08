@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="assets/css/fame.css">
 <script src="assets/js/fame.js" defer></script>
 <script src="assets/player-engine.js" defer></script>
+<script src="assets/fame-ecoutes-local.js" defer data-site="el-padre" data-base="0"></script>
 <script src="assets/fame-45tours-cover.js" defer></script>
 <style>
 /* Lettrage signature OMEGA AI — approuvé par Steve 2026-12-06 : serif blanc sur fond noir (navigation déjà sombre : pastille noire non nécessaire) */
@@ -393,10 +394,14 @@ a.omega-ai-link,a.omega-ai-link:hover,a.omega-ai-link:focus{font-family:Georgia,
       <div class="chiffre-carte"><div class="chiffre-valeur">20</div><div class="chiffre-etiquette" data-fr="Versions remastered" data-en="Remastered versions">Versions remastered</div></div>
       <div class="chiffre-carte"><div class="chiffre-valeur">4</div><div class="chiffre-etiquette" data-fr="Titres confirmés sur 20" data-en="Confirmed titles out of 20">Titres confirmés sur 20</div></div>
       <div class="chiffre-carte"><div class="chiffre-valeur">0</div><div class="chiffre-etiquette" data-fr="Vidéos" data-en="Videos">Vidéos</div></div>
-      <div class="chiffre-carte"><div class="chiffre-valeur" data-fr="Non mesuré" data-en="Not measured">Non mesuré</div><div class="chiffre-etiquette" data-fr="Écoutes" data-en="Plays">Écoutes</div></div>
+      <div class="chiffre-carte"><div class="chiffre-valeur" data-ecoutes-local="total">0</div><div class="chiffre-etiquette" data-fr="Écoutes sur le portail" data-en="Plays on the portal">Écoutes sur le portail</div></div>
+      <div class="chiffre-carte"><div class="chiffre-valeur" data-ecoutes-local="aujourdhui">0</div><div class="chiffre-etiquette" data-fr="dont aujourd’hui" data-en="including today">dont aujourd’hui</div></div>
+      <div class="chiffre-carte"><div class="chiffre-valeur" data-ecoutes-local="7j">0</div><div class="chiffre-etiquette" data-fr="7 derniers jours" data-en="Last 7 days">7 derniers jours</div></div>
+      <div class="chiffre-carte"><div class="chiffre-valeur" data-ecoutes-en-ligne data-ecoutes-base="0">0</div><div class="chiffre-etiquette" data-fr="Écoutes en ligne — tous sites" data-en="Online plays — all sites">Écoutes en ligne — tous sites</div></div>
+      <div class="chiffre-carte"><div class="chiffre-valeur" data-ecoutes-grand-total data-ecoutes-base="0">0</div><div class="chiffre-etiquette" data-fr="Grand total d’écoutes" data-en="Grand total of plays">Grand total d’écoutes</div></div>
       <div class="chiffre-carte"><div class="chiffre-valeur" data-fr="Non mesuré" data-en="Not measured">Non mesuré</div><div class="chiffre-etiquette" data-fr="Vues" data-en="Views">Vues</div></div>
     </div>
-    <p class="chiffres-note" data-fr="Chiffres vérifiés le 8 décembre 2026. Écoutes et vues : aucun compteur en ligne — chiffre non mesuré, jamais inventé. Vidéos : section « Bientôt disponible »." data-en="Figures verified December 8, 2026. Plays and views: no counter online — figure not measured, never invented. Videos: “Coming soon” section.">Chiffres vérifiés le 8 décembre 2026. Écoutes et vues : aucun compteur en ligne — chiffre non mesuré, jamais inventé. Vidéos : section « Bientôt disponible ».</p>
+    <p class="chiffres-note" data-fr="Chiffres vérifiés le 8 décembre 2026. Écoutes du portail : comptées localement (1 écoute par lecture MP3), mises à jour à minuit pile — ce navigateur seulement en attendant le total serveur. Écoutes en ligne (tous sites) : 0 — El-Padré n’est pas sur Spotify, 0 vidéo YouTube. Grand total = écoutes en ligne + écoutes du portail. Vues : non mesuré. Vidéos : section « Bientôt disponible »." data-en="Figures verified December 8, 2026. Portal plays: counted locally (1 play per MP3 play), updated at midnight sharp — this browser only, until the server total exists. Online plays (all sites): 0 — El-Padré is not on Spotify, 0 YouTube videos. Grand total = online plays + portal plays. Views: not measured. Videos: “Coming soon” section.">Chiffres vérifiés le 8 décembre 2026. Écoutes du portail : comptées localement (1 écoute par lecture MP3), mises à jour à minuit pile — ce navigateur seulement en attendant le total serveur. Écoutes en ligne (tous sites) : 0 — El-Padré n’est pas sur Spotify, 0 vidéo YouTube. Grand total = écoutes en ligne + écoutes du portail. Vues : non mesuré. Vidéos : section « Bientôt disponible ».</p>
   </section>
 
   <section id="videos" class="page-section" hidden>
