@@ -216,6 +216,13 @@ a.omega-ai-link,a.omega-ai-link:hover,a.omega-ai-link:focus{font-family:Georgia,
 
 /* Boutons lecteur video / instrumentaux : memes minimums. */
 .song-player .load-player,.official-videos .sound-btn{min-height:48px;padding:12px 20px;font-size:1rem}
+
+/* ---- En chiffres (8 déc. 2026) : chiffres réels seulement ---------------- */
+#chiffres .chiffres-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:20px 0}
+#chiffres .chiffre-carte{background:#111;border:1px solid #333;border-left:3px solid #ff7a00;border-radius:10px;padding:16px 12px;text-align:center}
+#chiffres .chiffre-valeur{font-size:2rem;font-weight:bold;color:#ffa040;line-height:1.1}
+#chiffres .chiffre-etiquette{color:#ccc;font-size:.92rem;margin-top:6px}
+#chiffres .chiffres-note{color:#ccc;font-size:.9rem;text-align:center}
 </style>
 </head>
 <body class="elpadre">
@@ -254,6 +261,7 @@ a.omega-ai-link,a.omega-ai-link:hover,a.omega-ai-link:focus{font-family:Georgia,
     <li><a href="#biographie" data-fr="Biographie" data-en="Biography">Biographie</a></li>
     <li><a href="#sorties" data-fr="Sorties" data-en="Releases">Sorties</a></li>
     <li><a href="#discographie" data-fr="Discographie" data-en="Discography">Discographie</a></li>
+    <li><a href="#chiffres" data-fr="En chiffres" data-en="In numbers">En chiffres</a></li>
     <li><a href="#telechargement" data-fr="Téléchargement" data-en="Download">Téléchargement</a></li>
     <li><a href="#portails" data-fr="Portails" data-en="Portals">Portails</a></li>
   </ul>
@@ -375,6 +383,22 @@ a.omega-ai-link,a.omega-ai-link:hover,a.omega-ai-link:focus{font-family:Georgia,
 </div>
 </div>
 </section>
+  <section id="chiffres" class="page-section">
+    <h2 data-fr="En chiffres" data-en="In numbers">En chiffres</h2>
+    <div class="chiffres-grille">
+      <div class="chiffre-carte"><div class="chiffre-valeur">20</div><div class="chiffre-etiquette" data-fr="Chansons" data-en="Tracks">Chansons</div></div>
+      <div class="chiffre-carte"><div class="chiffre-valeur">1</div><div class="chiffre-etiquette" data-fr="Album — Zone du Gourou" data-en="Album — Zone du Gourou">Album — Zone du Gourou</div></div>
+      <div class="chiffre-carte"><div class="chiffre-valeur">57:07</div><div class="chiffre-etiquette" data-fr="Durée totale" data-en="Total length">Durée totale</div></div>
+      <div class="chiffre-carte"><div class="chiffre-valeur">20/20</div><div class="chiffre-etiquette" data-fr="MP3 vérifiés" data-en="MP3 verified">MP3 vérifiés</div></div>
+      <div class="chiffre-carte"><div class="chiffre-valeur">20</div><div class="chiffre-etiquette" data-fr="Versions remastered" data-en="Remastered versions">Versions remastered</div></div>
+      <div class="chiffre-carte"><div class="chiffre-valeur">4</div><div class="chiffre-etiquette" data-fr="Titres confirmés sur 20" data-en="Confirmed titles out of 20">Titres confirmés sur 20</div></div>
+      <div class="chiffre-carte"><div class="chiffre-valeur">0</div><div class="chiffre-etiquette" data-fr="Vidéos" data-en="Videos">Vidéos</div></div>
+      <div class="chiffre-carte"><div class="chiffre-valeur" data-fr="Non mesuré" data-en="Not measured">Non mesuré</div><div class="chiffre-etiquette" data-fr="Écoutes" data-en="Plays">Écoutes</div></div>
+      <div class="chiffre-carte"><div class="chiffre-valeur" data-fr="Non mesuré" data-en="Not measured">Non mesuré</div><div class="chiffre-etiquette" data-fr="Vues" data-en="Views">Vues</div></div>
+    </div>
+    <p class="chiffres-note" data-fr="Chiffres vérifiés le 8 décembre 2026. Écoutes et vues : aucun compteur en ligne — chiffre non mesuré, jamais inventé. Vidéos : section « Bientôt disponible »." data-en="Figures verified December 8, 2026. Plays and views: no counter online — figure not measured, never invented. Videos: “Coming soon” section.">Chiffres vérifiés le 8 décembre 2026. Écoutes et vues : aucun compteur en ligne — chiffre non mesuré, jamais inventé. Vidéos : section « Bientôt disponible ».</p>
+  </section>
+
   <section id="videos" class="page-section" hidden>
     <h2 data-fr="Vidéos" data-en="Videos">Vidéos</h2>
     <p data-fr="Bientôt disponible." data-en="Coming soon.">Bientôt disponible.</p>
