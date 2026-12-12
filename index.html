@@ -436,6 +436,7 @@ input,select,textarea{max-width:100%}
 <script id="fame-stabilite-cellulaire-script">
 (function(){var meta=document.querySelector('meta[name="viewport"]');if(!meta)return;var original=meta.getAttribute('content')||'width=device-width, initial-scale=1';var timer=null;var pending=null;function reset(){var vv=window.visualViewport;if(vv&&Math.abs(vv.scale-1)<0.01)return;meta.setAttribute('content',original+', maximum-scale=1');clearTimeout(timer);timer=setTimeout(function(){meta.setAttribute('content',original);},350);}function schedule(){clearTimeout(pending);pending=setTimeout(reset,2000);}function cancel(){clearTimeout(pending);}function onEnd(e){if(!e.touches||e.touches.length===0)schedule();}document.addEventListener('touchstart',cancel,{passive:true});document.addEventListener('gesturestart',cancel,{passive:true});document.addEventListener('touchend',onEnd,{passive:true});document.addEventListener('touchcancel',onEnd,{passive:true});document.addEventListener('gestureend',schedule,{passive:true});})();
 </script>
+<link rel="preconnect" href="https://fame-server.thastevefame.workers.dev" crossorigin>
 </head>
 <body class="elpadre">
 <header class="site-header">
@@ -454,7 +455,7 @@ input,select,textarea{max-width:100%}
     </div>
   </nav>
   <div class="hero">
-    <img class="hero-photo" src="assets/el-padre-photo.jpg" alt="El-Padré de la Cornus" width="300" height="300">
+    <img class="hero-photo" src="assets/el-padre-photo.jpg" alt="El-Padré de la Cornus" width="300" height="300" loading="lazy" decoding="async">
     <div class="hero-text">
       <h1 data-fr="Tout sur El-Padré de la Cornus" data-en="All About El-Padré de la Cornus">Tout sur El-Padré de la Cornus</h1>
       <p class="tagline" data-fr="Hip-hop / rap — sans contenu explicite." data-en="Hip-hop / rap — no explicit content.">Hip-hop / rap — sans contenu explicite.</p>
@@ -490,7 +491,7 @@ input,select,textarea{max-width:100%}
   <section id="sorties" class="page-section">
     <h2 data-fr="Sorties" data-en="Releases">Sorties</h2>
     <article class="card album-card">
-      <img class="album-cover" src="assets/zone-du-gourou-cover.jpg" alt="Pochette de l'album Zone du Gourou — El-Padré de la Cornus" width="300" height="300">
+      <img class="album-cover" src="assets/zone-du-gourou-cover.jpg" alt="Pochette de l'album Zone du Gourou — El-Padré de la Cornus" width="300" height="300" loading="lazy" decoding="async">
       <div class="album-info">
         <h3>Zone du Gourou</h3>
         <dl>
