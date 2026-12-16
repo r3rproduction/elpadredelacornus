@@ -931,5 +931,28 @@ setInterval(tick,1000);
 window.BunkerAutoLogout={idleSeconds:900,warningSeconds:840,logoutNow:logout,lastActivity:function(){return last;}};
 })();
 </script>
+
+<!-- DOWNLOAD-FIX-2026-12-15: script promo/download manquant ajoute (meme logique que Chikas). Paiement PayPal toujours non branche: sans code promo valide, message honnete, aucun fichier gratuit. -->
+<script>
+(function(){
+var PROMO_API='https://fame-server.thastevefame.workers.dev/api/promo/validate';
+var PROMO_KEY='elpadre_promo';
+var promoExpiresAt=null;var promoUnlocked=false;
+function isEn(){return (document.documentElement.lang||'fr').indexOf('en')===0;}
+function fmtDate(iso){if(!iso)return '';try{var d=new Date(iso);if(isNaN(d.getTime()))return iso;return d.toLocaleDateString(isEn()?'en-CA':'fr-CA',{year:'numeric',month:'long',day:'numeric'});}catch(e){return iso;}}
+function okText(){var b=isEn()?'Code accepted \u2014 free unlimited downloads':'Code accepté \u2014 téléchargements gratuits et illimités';var d=fmtDate(promoExpiresAt);return d?b+(isEn()?' (valid until '+d+')':' (valide jusqu\u2019au '+d+')'):b;}
+function readStored(){try{var raw=localStorage.getItem(PROMO_KEY);if(!raw)return false;var d=JSON.parse(raw);if(!d||!d.expires_at)return false;var t=Date.parse(d.expires_at);if(isNaN(t)||t<=Date.now())return false;promoExpiresAt=d.expires_at;return true;}catch(e){return false;}}
+function clearStored(){try{localStorage.removeItem(PROMO_KEY);}catch(e){}promoExpiresAt=null;}
+promoUnlocked=readStored();if(!promoUnlocked)clearStored();
+function saveBlob(blob,name){var u=URL.createObjectURL(blob);var a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},4000);}
+function dlOne(u){var name=u.split('?')[0].split('/').pop()||'track.mp3';fetch(u).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.blob();}).then(function(b){saveBlob(b,name);}).catch(function(){var a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();});}
+function msgFor(btn){var li=btn.closest('li');var m=li?li.querySelector('.dl-msg'):null;if(!m){m=document.createElement('span');m.className='dl-msg';m.setAttribute('role','status');btn.insertAdjacentElement('afterend',m);}return m;}
+function refreshLabels(){document.querySelectorAll('.dl-btn').forEach(function(btn){if(promoUnlocked){btn.textContent=isEn()?'Download \u2014 free':'Télécharger \u2014 gratuit';return;}var lab=btn.getAttribute('data-'+(isEn()?'en':'fr'));if(lab)btn.textContent=lab;});var m=document.getElementById('promo-msg');if(m&&promoUnlocked)m.textContent=okText();}
+document.querySelectorAll('.dl-btn').forEach(function(btn){btn.addEventListener('click',function(){var msg=msgFor(btn);var item=btn.getAttribute('data-item')||'';if(promoUnlocked){var u=btn.getAttribute('data-mp3');if(u){dlOne(u);msg.textContent=(isEn()?'Download started \u2014 ':'Téléchargement lancé \u2014 ')+item;}return;}msg.textContent=(isEn()?'Payment coming soon \u2014 PayPal not connected yet \u2014 ':'Paiement bientôt disponible \u2014 PayPal non branché \u2014 ')+item;});});
+var apply=document.getElementById('promo-apply');
+if(apply){apply.addEventListener('click',function(){var inp=document.getElementById('promo-code');var v=inp?inp.value.trim():'';var m=document.getElementById('promo-msg');if(!v){if(m)m.textContent=isEn()?'Invalid code':'Code invalide';return;}if(m)m.textContent=isEn()?'Checking\u2026':'Vérification\u2026';apply.disabled=true;fetch(PROMO_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:v})}).then(function(r){return r.json().then(function(d){return{status:r.status,data:d||{}};});}).then(function(res){apply.disabled=false;var d=res.data;if(res.status===200&&d.valid){promoUnlocked=true;promoExpiresAt=d.expires_at||null;try{localStorage.setItem(PROMO_KEY,JSON.stringify({expires_at:d.expires_at}));}catch(e){}if(inp)inp.value='';if(m)m.textContent=okText();refreshLabels();}else if(res.status===200&&d.reason==='expired'){promoUnlocked=false;clearStored();refreshLabels();if(m)m.textContent=isEn()?'Code expired':'Code expiré';}else if(res.status===429){var s=d.retry_after_seconds||60;if(m)m.textContent=isEn()?('Too many attempts \u2014 try again in '+s+' seconds.'):('Trop de tentatives \u2014 réessayez dans '+s+' secondes.');}else if(res.status===200){if(m)m.textContent=isEn()?'Invalid code':'Code invalide';}else{if(m)m.textContent=isEn()?'Could not verify \u2014 check your connection and try again.':'Vérification impossible \u2014 vérifiez la connexion puis réessayez.';}}).catch(function(){apply.disabled=false;if(m)m.textContent=isEn()?'Could not verify \u2014 check your connection and try again.':'Vérification impossible \u2014 vérifiez la connexion puis réessayez.';});});}
+refreshLabels();
+})();
+</script>
 </body>
 </html>
