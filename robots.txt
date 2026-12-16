@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://elpadredelacornus.omegaai-fame.com/sitemap.xml
