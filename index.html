@@ -962,12 +962,23 @@ window.BunkerAutoLogout={idleSeconds:900,warningSeconds:840,logoutNow:logout,las
 var PROMO_API='https://fame-server.thastevefame.workers.dev/api/promo/validate';
 var PROMO_KEY='elpadre_promo';
 var promoExpiresAt=null;var promoUnlocked=false;
+/* MILLION-PROMO-RULE-2026-12-15: chaque nouveau cap d'un million au
+   compteur total documente relance un mois de download gratuit en
+   1 clic pour TOUS sur cette page; apres l'echeance, compte
+   createur seulement (gratuit a vie). Le recompte de minuit met a
+   jour ce bloc seulement apres un cap prouve par une source datee
+   et verifiable, puis verifie la page en direct. */
+var MILLION_PROMO={artist:'elpadredelacornus',milestone_millions:0,next_milestone_millions:1,documented_total:0,documented_total_is_floor:false,free_until:null,free_until_fr:'',free_until_en:''};
+function freeAllActive(){var t=MILLION_PROMO.free_until?Date.parse(MILLION_PROMO.free_until):0;return t>0&&Date.now()<t;}
+function freeAllText(){var en=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0;return en?'Free downloads for everyone until '+MILLION_PROMO.free_until_en+' \u2014 auto-download in 1 click included. After that date, only the creator account keeps free auto-download.':'T\u00e9l\u00e9chargements gratuits pour tous jusqu\'au '+MILLION_PROMO.free_until_fr+' \u2014 auto-download en 1 clic inclus. Apr\u00e8s cette date, seul le compte cr\u00e9ateur garde l\'auto-download gratuit.';}
+
 function isEn(){return (document.documentElement.lang||'fr').indexOf('en')===0;}
 function fmtDate(iso){if(!iso)return '';try{var d=new Date(iso);if(isNaN(d.getTime()))return iso;return d.toLocaleDateString(isEn()?'en-CA':'fr-CA',{year:'numeric',month:'long',day:'numeric'});}catch(e){return iso;}}
-function okText(){if(window.__fameCreatorLifetime)return isEn()?'Creator account \u2014 all downloads free for life':'Compte cr\u00e9ateur \u2014 tous les t\u00e9l\u00e9chargements gratuits \u00e0 vie';var b=isEn()?'Code accepted \u2014 free unlimited downloads':'Code accepté \u2014 téléchargements gratuits et illimités';var d=fmtDate(promoExpiresAt);return d?b+(isEn()?' (valid until '+d+')':' (valide jusqu\u2019au '+d+')'):b;}
+function okText(){if(freeAllActive()&&!window.__fameCreatorLifetime)return freeAllText();if(window.__fameCreatorLifetime)return isEn()?'Creator account \u2014 all downloads free for life':'Compte cr\u00e9ateur \u2014 tous les t\u00e9l\u00e9chargements gratuits \u00e0 vie';var b=isEn()?'Code accepted \u2014 free unlimited downloads':'Code accepté \u2014 téléchargements gratuits et illimités';var d=fmtDate(promoExpiresAt);return d?b+(isEn()?' (valid until '+d+')':' (valide jusqu\u2019au '+d+')'):b;}
 function readStored(){try{var raw=localStorage.getItem(PROMO_KEY);if(!raw)return false;var d=JSON.parse(raw);if(!d||!d.expires_at)return false;var t=Date.parse(d.expires_at);if(isNaN(t)||t<=Date.now())return false;promoExpiresAt=d.expires_at;return true;}catch(e){return false;}}
 function clearStored(){try{localStorage.removeItem(PROMO_KEY);}catch(e){}promoExpiresAt=null;}
-promoUnlocked=readStored();if(!promoUnlocked)clearStored();
+promoUnlocked=freeAllActive()||readStored();if(!promoUnlocked)clearStored();
+setInterval(function(){if(!freeAllActive()&&promoUnlocked&&!window.__fameCreatorLifetime&&!readStored()){promoUnlocked=false;promoExpiresAt=null;try{refreshTexts();}catch(e){}try{refreshDlLabels();}catch(e){}try{refreshLabels();}catch(e){}}},30000);
 /* CREATOR-DOWNLOADS-FOREVER-2026-12-15: le compte createur verifie par le
    serveur debloque tous les telechargements gratuitement a vie. Aucun code
    promo requis pour Steve; les visiteurs gardent le parcours payant/promo. */
@@ -976,7 +987,7 @@ promoUnlocked=readStored();if(!promoUnlocked)clearStored();
   var lastCreatorToken=null;
   function creatorStored(){try{var d=JSON.parse(localStorage.getItem(CREATOR_KEY)||'null');return !!(d&&d.creator_lifetime);}catch(e){return false;}}
   function creatorRefresh(){try{refreshLabels();}catch(e){}}
-  function creatorClear(){window.__fameCreatorLifetime=false;if(creatorStored()){try{localStorage.removeItem(CREATOR_KEY);}catch(e){}promoUnlocked=false;promoExpiresAt=null;creatorRefresh();}}
+  function creatorClear(){window.__fameCreatorLifetime=false;if(creatorStored()){try{localStorage.removeItem(CREATOR_KEY);}catch(e){}promoUnlocked=freeAllActive();promoExpiresAt=null;creatorRefresh();}}
   function checkCreatorDownloads(){
     var token='';try{token=localStorage.getItem('fame-login-session')||'';}catch(e){}
     if(token===lastCreatorToken)return;
@@ -1005,7 +1016,7 @@ function msgFor(btn){var li=btn.closest('li');var m=li?li.querySelector('.dl-msg
 function refreshLabels(){document.querySelectorAll('.dl-btn').forEach(function(btn){if(promoUnlocked){btn.textContent=isEn()?'Download \u2014 free':'Télécharger \u2014 gratuit';return;}var lab=btn.getAttribute('data-'+(isEn()?'en':'fr'));if(lab)btn.textContent=lab;});var m=document.getElementById('promo-msg');if(m&&promoUnlocked)m.textContent=okText();}
 document.querySelectorAll('.dl-btn').forEach(function(btn){btn.addEventListener('click',function(){var msg=msgFor(btn);var item=btn.getAttribute('data-item')||'';if(promoUnlocked){var u=btn.getAttribute('data-mp3');if(u){dlOne(u);msg.textContent=(isEn()?'Download started \u2014 ':'Téléchargement lancé \u2014 ')+item;}return;}msg.textContent=(isEn()?'Payment coming soon \u2014 PayPal not connected yet \u2014 ':'Paiement bientôt disponible \u2014 PayPal non branché \u2014 ')+item;});});
 var apply=document.getElementById('promo-apply');
-if(apply){apply.addEventListener('click',function(){var inp=document.getElementById('promo-code');var v=inp?inp.value.trim():'';var m=document.getElementById('promo-msg');if(!v){if(m)m.textContent=isEn()?'Invalid code':'Code invalide';return;}if(m)m.textContent=isEn()?'Checking\u2026':'Vérification\u2026';apply.disabled=true;fetch(PROMO_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:v})}).then(function(r){return r.json().then(function(d){return{status:r.status,data:d||{}};});}).then(function(res){apply.disabled=false;var d=res.data;if(res.status===200&&d.valid){promoUnlocked=true;promoExpiresAt=d.expires_at||null;try{localStorage.setItem(PROMO_KEY,JSON.stringify({expires_at:d.expires_at}));}catch(e){}if(inp)inp.value='';if(m)m.textContent=okText();refreshLabels();}else if(res.status===200&&d.reason==='expired'){promoUnlocked=false;clearStored();refreshLabels();if(m)m.textContent=isEn()?'Code expired':'Code expiré';}else if(res.status===429){var s=d.retry_after_seconds||60;if(m)m.textContent=isEn()?('Too many attempts \u2014 try again in '+s+' seconds.'):('Trop de tentatives \u2014 réessayez dans '+s+' secondes.');}else if(res.status===200){if(m)m.textContent=isEn()?'Invalid code':'Code invalide';}else{if(m)m.textContent=isEn()?'Could not verify \u2014 check your connection and try again.':'Vérification impossible \u2014 vérifiez la connexion puis réessayez.';}}).catch(function(){apply.disabled=false;if(m)m.textContent=isEn()?'Could not verify \u2014 check your connection and try again.':'Vérification impossible \u2014 vérifiez la connexion puis réessayez.';});});}
+if(apply){apply.addEventListener('click',function(){var inp=document.getElementById('promo-code');var v=inp?inp.value.trim():'';var m=document.getElementById('promo-msg');if(!v){if(m)m.textContent=isEn()?'Invalid code':'Code invalide';return;}if(m)m.textContent=isEn()?'Checking\u2026':'Vérification\u2026';apply.disabled=true;fetch(PROMO_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:v})}).then(function(r){return r.json().then(function(d){return{status:r.status,data:d||{}};});}).then(function(res){apply.disabled=false;var d=res.data;if(res.status===200&&d.valid){promoUnlocked=true;promoExpiresAt=d.expires_at||null;try{localStorage.setItem(PROMO_KEY,JSON.stringify({expires_at:d.expires_at}));}catch(e){}if(inp)inp.value='';if(m)m.textContent=okText();refreshLabels();}else if(res.status===200&&d.reason==='expired'){promoUnlocked=freeAllActive();clearStored();refreshLabels();if(m)m.textContent=isEn()?'Code expired':'Code expiré';}else if(res.status===429){var s=d.retry_after_seconds||60;if(m)m.textContent=isEn()?('Too many attempts \u2014 try again in '+s+' seconds.'):('Trop de tentatives \u2014 réessayez dans '+s+' secondes.');}else if(res.status===200){if(m)m.textContent=isEn()?'Invalid code':'Code invalide';}else{if(m)m.textContent=isEn()?'Could not verify \u2014 check your connection and try again.':'Vérification impossible \u2014 vérifiez la connexion puis réessayez.';}}).catch(function(){apply.disabled=false;if(m)m.textContent=isEn()?'Could not verify \u2014 check your connection and try again.':'Vérification impossible \u2014 vérifiez la connexion puis réessayez.';});});}
 refreshLabels();
 })();
 </script>
@@ -1105,6 +1116,6 @@ refreshLabels();
   new MutationObserver(function(){if(creator)render();}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
-<script src="assets/creator-auto-download.js" defer></script>
+<script src="assets/creator-auto-download.js?v=20261215-million-promo" defer></script>
 </body>
 </html>
